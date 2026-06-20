@@ -195,7 +195,26 @@ TRIGGER_TIPS = [8, 12, 16, 20]   # index, middle, ring, pinky tips
 # CAMERA
 # =====================================
 
-cap = cv2.VideoCapture(1)
+def open_camera(max_index=5):
+    """Find the first camera index that actually yields a frame.
+
+    Override with the CAMERA_INDEX env var if auto-detect picks the wrong one.
+    """
+    forced = os.environ.get("CAMERA_INDEX")
+    candidates = [int(forced)] if forced is not None else range(max_index)
+    for idx in candidates:
+        cap = cv2.VideoCapture(idx)
+        if cap.isOpened():
+            ok, _ = cap.read()
+            if ok:
+                print(f"Using camera index {idx}")
+                return cap
+        cap.release()
+    raise RuntimeError(
+        "No working camera found. Plug one in, or set CAMERA_INDEX=<n>.")
+
+
+cap = open_camera()
 cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
 cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
 
