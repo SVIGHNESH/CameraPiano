@@ -1,0 +1,22 @@
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+
+# Downloaded model (re-downloaded on first run)
+hand_landmarker.task
+
+# Generated audio
+*.wav
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
